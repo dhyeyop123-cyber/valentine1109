@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Jiya 💖</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #e0c3fc);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 30px 25px 40px;
+      max-width: 350px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #ff4d88;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #444;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    .gif {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+      top: 0;
+    }
+
+    #yesBtn {
+      left: 0;
+      right: 0;
+      margin: auto;
+      background: linear-gradient(135deg, #ff5fa2, #ff85c2);
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 95, 162, 0.6);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px rgba(255,95,162,0.5); }
+      50% { box-shadow: 0 0 25px rgba(255,95,162,0.9); }
+      100% { box-shadow: 0 0 10px rgba(255,95,162,0.5); }
+    }
+
+    #noBtn {
+      right: 0;
+      background: #ddd;
+      color: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success {
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Card -->
+  <div class="card" id="card">
+    <h1>Hey Jiya… 🌷</h1>
+
+    <img class="gif" src="https://media.tenor.com/8JZpEwE0w9sAAAAC/anime-love.gif" alt="cute anime love"/>
+
+    <p>
+      Out of all the days in the universe,<br/>
+      will you make this Valentine’s Day <b>ours</b>? 💖
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES, I’M YOURS 💕</button>
+      <button id="noBtn">Hmm… maybe? 😶</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+
+    const noTexts = [
+      "Wait—what?? 😳",
+      "Hey! That’s cheating!",
+      "Wrong choice 😤",
+      "Try again, love 💗",
+      "You know you want to 😌"
+    ];
+
+    let noCount = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      noBtn.textContent = noTexts[noCount % noTexts.length];
+      noBtn.style.transform = `scale(${1 - noCount * 0.05})`;
+
+      noCount++;
+
+      if (noCount > 6) {
+        noBtn.classList.add("hidden");
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      card.innerHTML = `
+        <h1 class="success">YAYYY!!! 💘</h1>
+        <img class="gif" src="https://media.tenor.com/Zd6qH8ZQ8k4AAAAC/anime-hug-love.gif"/>
+        <p class="success">
+          You’re officially my Valentine, Jiya 🥰<br/>
+          I promise laughter, warmth,<br/>
+          and a thousand stolen smiles.<br/><br/>
+          <b>Now come here… 💞</b>
+        </p>
+        <p style="font-size:0.8rem;color:#777;">
+          Screenshot this. It’s official 😉
+        </p>
+      `;
+
+      confetti();
+    });
+
+    /* Confetti hearts */
+    function confetti() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+      }
+    }
+
+    /* Background hearts */
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+      heart.style.fontSize = 16 + Math.random() * 20 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 10000);
+    }, 700);
+  </script>
+
+</body>
+</html>
